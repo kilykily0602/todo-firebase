@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e4d3a" />
+    <title>모아 — 할 일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="hero">
+        <p class="brand">모아</p>
+        <h1 class="headline">오늘 할 일을<br />한곳에 모으세요</h1>
+        <p class="lede">추가하고, 고치고, 지우고. 심플하게.</p>
+      </header>
+
+      <form class="composer" id="todo-form" autocomplete="off">
+        <label class="sr-only" for="todo-input">새 할 일</label>
+        <input
+          type="text"
+          id="todo-input"
+          name="todo"
+          placeholder="무엇을 할까요?"
+          maxlength="120"
+          required
+        />
+        <button type="submit" class="btn btn-primary" aria-label="할 일 추가">
+          추가
+        </button>
+      </form>
+
+      <div class="toolbar" role="tablist" aria-label="필터">
+        <button
+          type="button"
+          class="filter is-active"
+          data-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          전체
+        </button>
+        <button
+          type="button"
+          class="filter"
+          data-filter="active"
+          role="tab"
+          aria-selected="false"
+        >
+          진행
+        </button>
+        <button
+          type="button"
+          class="filter"
+          data-filter="done"
+          role="tab"
+          aria-selected="false"
+        >
+          완료
+        </button>
+        <p class="count" id="todo-count" aria-live="polite"></p>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="할 일 목록"></ul>
+
+      <p class="empty" id="empty-state" hidden>
+        아직 할 일이 없어요.<br />위에 적어 추가해 보세요.
+      </p>
+    </div>
+
+    <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <h2 id="edit-title">할 일 수정</h2>
+        <label class="sr-only" for="edit-input">수정할 내용</label>
+        <input type="text" id="edit-input" maxlength="120" required />
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="edit-cancel">
+            취소
+          </button>
+          <button type="submit" class="btn btn-primary" id="edit-save">
+            저장
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
